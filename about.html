@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StructuraX Limited — About Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root{
+      --navy:#061b37;
+      --navy-2:#0a274d;
+      --gold:#f8c24e;
+      --green:#0d5f10;
+      --white:#ffffff;
+      --text:#111111;
+      --muted:rgba(255,255,255,0.84);
+      --shadow:0 18px 40px rgba(0,0,0,0.18);
+      --soft-shadow:0 12px 28px rgba(0,0,0,0.08);
+    }
+
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;
+      padding:0;
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:#fff;
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    a{text-decoration:none}
+    img{display:block;max-width:100%}
+    button,input{font:inherit}
+    body.menu-open{overflow:hidden}
+
+    .page{min-height:100vh;overflow-x:hidden}
+
+    /* NAV */
+    .navbar{
+      position:fixed;
+      top:0;left:0;right:0;
+      z-index:100;
+      background:rgba(6,27,55,0.96);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(255,255,255,0.06);
+    }
+    .nav-inner{
+      max-width:1400px;
+      margin:0 auto;
+      padding:16px 28px;
+      min-height:84px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      color:var(--white);
+      font-weight:800;
+      letter-spacing:.02em;
+      line-height:1;
+      flex:0 0 auto;
+    }
+    .brand img{
+      width:48px;height:48px;
+      object-fit:cover;
+      border-radius:14px;
+   
+
+      flex:0 0 auto;
+    }
+    .brand-text{
+      font-size:1.02rem;
+      text-transform:uppercase;
+    }
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:32px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .nav-links a{
+      color:rgba(255,255,255,.88);
+      font-size:.95rem;
+      font-weight:600;
+      position:relative;
+      padding-bottom:6px;
+      transition:.25s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a.active{color:var(--gold)}
+    .nav-links a.active::after{
+      content:"";
+      position:absolute;
+      left:0;bottom:0;
+      width:100%;height:2px;
+      background:var(--gold);
+      border-radius:2px;
+    }
+    .nav-actions{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      flex:0 0 auto;
+    }
+    .nav-cta{
+      background:var(--gold);
+      color:#111827;
+      padding:13px 20px;
+      border-radius:12px;
+      font-weight:800;
+      white-space:nowrap;
+      box-shadow:0 10px 24px rgba(248,194,78,.18);
+      transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .nav-cta:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(248,194,78,.24)}
+    .menu-toggle{
+      display:none;
+      width:46px;height:46px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.06);
+      color:#fff;
+      border-radius:12px;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      font-size:1.15rem;
+    }
+
+    .nav-overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(3,10,20,.52);
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .25s ease;
+      z-index:110;
+    }
+    .nav-overlay.show{
+      opacity:1;
+      pointer-events:auto;
+    }
+    .mobile-drawer{
+      position:fixed;
+      top:0;right:0;
+      width:min(88vw,360px);
+      height:100vh;
+      background:#071a33;
+      z-index:120;
+      transform:translateX(100%);
+      transition:transform .28s ease;
+      box-shadow:-24px 0 48px rgba(0,0,0,.28);
+      display:flex;
+      flex-direction:column;
+    }
+    .mobile-drawer.open{transform:translateX(0)}
+    .drawer-top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:18px 18px 14px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .drawer-brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:#fff;
+      font-weight:900;
+      text-transform:uppercase;
+      line-height:1;
+    }
+    .drawer-brand img{
+      width:42px;height:42px;
+      border-radius:12px;
+      object-fit:cover;
+
+    }
+    .drawer-close{
+      width:42px;height:42px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);
+      color:#fff;
+      cursor:pointer;
+      font-size:1.2rem;
+    }
+    .drawer-links{
+      display:flex;
+      flex-direction:column;
+      padding:14px 18px 18px;
+      gap:10px;
+    }
+    .drawer-links a{
+      color:rgba(255,255,255,.95);
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:14px;
+      padding:14px 14px;
+      font-weight:700;
+    }
+    .drawer-links a.active{
+      background:rgba(248,194,78,.12);
+      color:var(--gold);
+      border-color:rgba(248,194,78,.22);
+    }
+    .drawer-cta-wrap{
+      margin-top:auto;
+      padding:18px;
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+    .drawer-cta{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:52px;
+      border-radius:14px;
+      background:var(--gold);
+      color:#111827;
+      font-weight:900;
+      box-shadow:0 10px 24px rgba(248,194,78,.16);
+    }
+
+    /* HERO */
+    .hero{
+      position:relative;
+      min-height:100vh;
+      background:
+        linear-gradient(90deg, rgba(6,27,55,.94) 0%, rgba(6,27,55,.90) 38%, rgba(6,27,55,.42) 66%, rgba(6,27,55,.18) 100%),
+        url('image/57b96d799b0029ef8278c1de6c1b4a8dde1139bc.png') center/cover no-repeat;
+      overflow:hidden;
+      padding-top:84px;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg, rgba(6,27,55,.18) 0%, rgba(6,27,55,.28) 100%);
+      pointer-events:none;
+    }
+    .hero-inner{
+      position:relative;
+      z-index:1;
+      max-width:1400px;
+      margin:0 auto;
+      min-height:calc(100vh - 84px);
+      display:flex;
+      align-items:center;
+      padding:44px 28px 54px;
+    }
+    .hero-content{
+      width:min(560px,100%);
+      color:#fff;
+    }
+    .hero-pill{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:32px;
+      padding:0 14px;
+      border-radius:999px;
+      border:1.5px solid rgba(255,255,255,.56);
+      color:#fff;
+      font-size:.95rem;
+      font-weight:700;
+      background:rgba(255,255,255,.03);
+      margin-bottom:22px;
+    }
+    .hero h1{
+      margin:0;
+      font-size:clamp(2.2rem,4.2vw,4.1rem);
+      line-height:.98;
+      letter-spacing:-.05em;
+      font-weight:900;
+      max-width:10ch;
+    }
+    .hero h1 .accent{color:var(--gold)}
+    .hero p{
+      margin:18px 0 0;
+      max-width:58ch;
+      color:rgba(255,255,255,.92);
+      font-size:clamp(.98rem,1.08vw,1.06rem);
+      line-height:1.32;
+      font-weight:600;
+    }
+
+    /* ABOUT */
+    .about-section{background:#fff;padding:70px 24px 92px}
+    .about-inner{
+      max-width:1320px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:minmax(300px,1.08fr) minmax(280px,.9fr) minmax(320px,1.02fr);
+      gap:28px;
+      align-items:center;
+    }
+    .about-left{padding-right:16px}
+    .about-kicker{
+      color:#0d5f10;
+      font-size:1.06rem;
+      font-weight:800;
+      margin:0 0 12px;
+    }
+    .about-title{
+      margin:0;
+      color:#111;
+      font-size:clamp(2rem,3vw,3.15rem);
+      line-height:1.02;
+      letter-spacing:-.05em;
+      font-weight:900;
+      max-width:11ch;
+    }
+    .about-line{
+      width:44px;height:3px;
+      background:var(--gold);
+      border-radius:999px;
+      margin:14px 0 18px;
+    }
+    .about-copy{
+      margin:0;
+      color:#101010;
+      font-size:.92rem;
+      line-height:1.14;
+      font-weight:600;
+      max-width:52ch;
+    }
+    .about-copy + .about-copy{margin-top:18px}
+    .about-stats{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      margin-top:26px;
+      flex-wrap:wrap;
+    }
+    .about-dots{display:flex;align-items:center}
+    .about-dot{
+      width:36px;height:36px;
+      border-radius:50%;
+      background:#061b37;
+      border:3px solid #061b37;
+      margin-left:-8px;
+    }
+    .about-dot:first-child{margin-left:0}
+    .about-stats span{font-size:1rem;font-weight:700;color:#111}
+    .about-image-card{
+      border-radius:24px;
+      overflow:hidden;
+      min-height:325px;
+      box-shadow:0 14px 32px rgba(0,0,0,.10);
+      background:url('https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+    }
+    .about-right{display:grid;gap:24px}
+    .info-card{
+      background:#fff;
+      border-radius:18px;
+      box-shadow:0 4px 16px rgba(0,0,0,.08);
+      border:1px solid rgba(0,0,0,.06);
+      padding:24px 36px 24px 42px;
+      min-height:152px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    .info-card h3{
+      margin:0 0 10px;
+      font-size:1.18rem;
+      line-height:1.1;
+      font-weight:900;
+    }
+    .info-card.vision h3{color:#0d5f10}
+    .info-card.mission h3{color:var(--gold)}
+    .info-card p{
+      margin:0;
+      color:#111;
+      font-size:.9rem;
+      line-height:1.16;
+      font-weight:500;
+      max-width:40ch;
+    }
+
+    /* VALUES */
+    .values-section{background:#fff;padding:34px 24px 88px}
+    .values-inner{max-width:1260px;margin:0 auto}
+    .values-head{text-align:center;margin-bottom:34px}
+    .values-title{
+      margin:0;
+      font-size:clamp(2rem,3vw,3.25rem);
+      line-height:1.05;
+      letter-spacing:-.05em;
+      font-weight:900;
+      color:#111;
+    }
+    .values-title span{color:#0d5f10}
+    .values-subtitle{
+      margin:12px 0 0;
+      font-size:1rem;
+      line-height:1.18;
+      color:#111;
+      font-weight:600;
+    }
+    .values-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:26px 24px;
+      align-items:start;
+    }
+    .value-card{
+      background:#fff;
+      border-radius:18px;
+      box-shadow:0 8px 18px rgba(0,0,0,.10);
+      border:1px solid rgba(0,0,0,.05);
+      padding:28px 26px 30px;
+      min-height:202px;
+    }
+    .value-icon{
+      width:34px;height:34px;
+      object-fit:contain;
+      margin-bottom:16px;
+    }
+    .value-card h3{
+      margin:0 0 14px;
+      font-size:1.02rem;
+      line-height:1.15;
+      letter-spacing:-.02em;
+      font-weight:900;
+      color:#111;
+      max-width:16ch;
+    }
+    .value-card p{
+      margin:0;
+      color:#111;
+      font-size:.93rem;
+      line-height:1.16;
+      font-weight:600;
+      max-width:34ch;
+    }
+    .values-grid .value-card:nth-child(4){grid-column:1}
+    .values-grid .value-card:nth-child(5){grid-column:2}
+
+    /* JOURNEY */
+    .journey-section{background:#fff;padding:22px 24px 92px}
+    .journey-inner{max-width:980px;margin:0 auto;text-align:center}
+    .journey-kicker{
+      margin:0 0 6px;
+      color:#0d5f10;
+      font-size:.88rem;
+      line-height:1;
+      font-weight:800;
+    }
+    .journey-title{
+      margin:0;
+      font-size:clamp(1.85rem,3vw,2.7rem);
+      line-height:1.08;
+      letter-spacing:-.04em;
+      font-weight:900;
+      color:#111;
+    }
+    .journey-subtitle{
+      margin:10px auto 0;
+      max-width:620px;
+      font-size:.8rem;
+      line-height:1.15;
+      color:#111;
+      font-weight:600;
+    }
+    .journey-timeline{
+      position:relative;
+      margin:34px auto 0;
+      width:min(760px,100%);
+      padding:14px 0 4px;
+    }
+    .journey-line{
+      position:absolute;
+      top:0;bottom:0;
+      left:50%;
+      width:2px;
+      transform:translateX(-50%);
+      background:linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.2), rgba(0,0,0,.08));
+    }
+    .timeline-item{
+      position:relative;
+      display:grid;
+      grid-template-columns:1fr 36px 1fr;
+      align-items:center;
+      min-height:116px;
+      margin:12px 0;
+    }
+    .timeline-dot{
+      position:relative;
+      width:10px;height:10px;
+      border-radius:50%;
+      background:var(--gold);
+      justify-self:center;
+      z-index:2;
+      box-shadow:0 0 0 4px #fff;
+    }
+    .timeline-card{
+      width:min(260px,100%);
+      background:#fafafa;
+      border-radius:12px;
+      box-shadow:0 8px 16px rgba(0,0,0,.06);
+      padding:18px 18px 16px;
+      text-align:left;
+    }
+    .timeline-item.left .timeline-card{justify-self:end}
+    .timeline-item.right .timeline-card{justify-self:start}
+    .timeline-year{
+      margin:0 0 4px;
+      font-size:1.5rem;
+      line-height:1;
+      font-weight:900;
+      color:#f8a400;
+      letter-spacing:-.04em;
+    }
+    .timeline-text{
+      margin:0;
+      color:#111;
+      font-size:.72rem;
+      line-height:1.15;
+      font-weight:700;
+      max-width:20ch;
+    }
+    .journey-cta-wrap{
+      margin-top:30px;
+      display:flex;
+      justify-content:center;
+    }
+    .journey-cta{
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+      min-height:48px;
+      padding:0 18px 0 20px;
+      border-radius:8px;
+      background:var(--gold);
+      color:#111;
+      font-weight:800;
+      font-size:.92rem;
+      box-shadow:0 10px 22px rgba(248,194,78,.2);
+    }
+    .journey-cta span{font-size:1.1rem;line-height:1}
+
+    /* CTA */
+    .cta-strip{background:#fff}
+    .cta-panel{
+      min-height:260px;
+      display:grid;
+      align-items:center;
+      background:
+        linear-gradient(90deg, rgba(6,27,55,.96) 0%, rgba(6,27,55,.94) 42%, rgba(6,27,55,.60) 68%, rgba(6,27,55,.18) 100%),
+        url('image/01b07561d275e71a83e8fb4f423005f0ddd8ee67.png') center/cover no-repeat;
+      color:#fff;
+      border-top:1px solid rgba(255,255,255,.18);
+    }
+    .cta-panel-inner{
+      max-width:1320px;
+      margin:0 auto;
+      padding:34px 40px;
+      display:grid;
+      grid-template-columns:minmax(300px,.9fr) minmax(220px,1fr);
+      gap:24px;
+      align-items:center;
+      width:100%;
+    }
+    .cta-title{
+      margin:0 0 18px;
+      font-size:clamp(1.7rem,3vw,2.7rem);
+      line-height:1.04;
+      letter-spacing:-.04em;
+      font-weight:900;
+      max-width:12ch;
+    }
+    .cta-desc{
+      margin:0 0 28px;
+      max-width:42ch;
+      color:rgba(255,255,255,.96);
+      font-size:1rem;
+      line-height:1.22;
+      font-weight:600;
+    }
+    .cta-button{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:42px;
+      padding:0 20px;
+      border-radius:10px;
+      background:var(--gold);
+      color:#111;
+      font-weight:800;
+      font-size:.92rem;
+      box-shadow:0 10px 24px rgba(248,194,78,.18);
+    }
+
+    /* FOOTER */
+    .footer{
+      background:#061b37;
+      color:#fff;
+      padding:34px 24px 58px;
+      border-top:1px solid rgba(255,255,255,.2);
+    }
+    .footer-inner{
+      max-width:1320px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:1.15fr .7fr .9fr .95fr;
+      gap:42px;
+      align-items:start;
+    }
+    .footer-brand{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:22px;
+    }
+    .footer-brand img{
+      width:62px;height:62px;
+      object-fit:cover;
+    
+      border-radius:14px;
+      box-shadow:none;
+      flex:0 0 auto;
+    }
+    .footer-brand-text{
+      font-size:1.05rem;
+      font-weight:900;
+      line-height:1;
+      text-transform:uppercase;
+      margin-top:2px;
+    }
+    .footer-about,.footer-contact,.footer-subtext,.footer-links a{
+      color:rgba(255,255,255,.96)
+    }
+    .footer-about{
+      font-size:.9rem;
+      line-height:1.12;
+      font-weight:600;
+      max-width:24ch;
+      margin:0 0 14px;
+    }
+    .footer-contact{
+      font-size:.9rem;
+      line-height:1.16;
+      font-weight:600;
+      margin:0 0 10px;
+    }
+    .footer-block h4{
+      margin:0 0 16px;
+      font-size:1.2rem;
+      line-height:1.05;
+      font-weight:900;
+      color:#fff;
+    }
+    .footer-links{
+      display:grid;
+      gap:18px;
+      margin:0;
+      padding:0;
+      list-style:none;
+    }
+    .footer-links a{
+      font-size:.92rem;
+      line-height:1.1;
+      font-weight:500;
+      text-decoration:none;
+    }
+    .footer-subtext{
+      margin:0 0 18px;
+      max-width:24ch;
+      font-size:.92rem;
+      line-height:1.14;
+      font-weight:600;
+    }
+    .footer-input{
+      width:100%;
+      height:34px;
+      border-radius:6px;
+      border:1px solid rgba(255,255,255,.55);
+      background:rgba(255,255,255,.16);
+      color:#fff;
+      padding:0 14px;
+      outline:none;
+      font-size:.9rem;
+      margin-bottom:16px;
+    }
+    .footer-input::placeholder{color:rgba(255,255,255,.92)}
+    .footer-subscribe{
+      width:100%;
+      height:34px;
+      border:none;
+      border-radius:6px;
+      background:var(--gold);
+      color:#111;
+      font-weight:800;
+      font-size:.9rem;
+      margin-bottom:18px;
+      cursor:pointer;
+    }
+    .follow-label{
+      font-size:.92rem;
+      font-weight:700;
+      margin-bottom:10px;
+      display:block;
+    }
+    .social-row{display:flex;gap:10px;align-items:center}
+    .social-box{width:27px;height:27px;border-radius:6px;background:#e1dfdd;display:inline-block}
+
+    /* RESPONSIVE */
+    @media (max-width:1120px){
+      .nav-links{gap:20px}
+      .hero-inner{min-height:auto;padding-top:48px;padding-bottom:48px}
+      .hero-content{width:min(640px,100%)}
+      .about-inner{grid-template-columns:1fr;gap:24px}
+      .about-left{padding-right:0}
+      .about-image-card{min-height:360px}
+      .values-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .values-grid .value-card:nth-child(4),
+      .values-grid .value-card:nth-child(5){grid-column:auto}
+      .cta-panel-inner{grid-template-columns:1fr}
+      .footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+
+    @media (max-width:1024px){
+      .nav-links{display:none}
+      .nav-cta{display:none}
+      .menu-toggle{display:inline-flex}
+      .nav-inner{
+        justify-content:space-between;
+        padding:14px 18px;
+      }
+      .hero{padding-top:80px}
+      .hero-inner{min-height:calc(100vh - 80px)}
+    }
+
+    @media (max-width:768px){
+      .hero{
+        min-height:auto;
+        padding-top:78px;
+      }
+      .hero-inner{
+        min-height:calc(100vh - 78px);
+        padding:30px 18px 42px;
+      }
+      .hero h1{
+        max-width:100%;
+        font-size:clamp(2.1rem,11vw,3.55rem);
+      }
+      .hero p{max-width:100%}
+      .about-section{padding:52px 18px 72px}
+      .about-title{font-size:clamp(1.9rem,8vw,2.6rem)}
+      .about-copy{font-size:.95rem}
+      .about-image-card{min-height:300px}
+      .info-card{
+        padding:22px 22px 22px 24px;
+        min-height:0;
+      }
+      .info-card p{max-width:100%}
+      .about-stats{gap:12px}
+      .about-dot{width:32px;height:32px}
+      .values-section{padding:18px 18px 72px}
+      .values-grid{grid-template-columns:1fr;gap:18px}
+      .value-card{min-height:0}
+      .values-title{font-size:clamp(1.9rem,8vw,2.6rem)}
+      .values-subtitle{font-size:.96rem}
+      .journey-section{padding:18px 18px 72px}
+      .journey-timeline{width:100%}
+      .journey-line{left:18px;transform:none}
+      .timeline-item{
+        grid-template-columns:28px 1fr;
+        gap:12px;
+        min-height:auto;
+        margin:0 0 18px;
+      }
+      .timeline-item .timeline-dot{grid-column:1}
+      .timeline-item .timeline-card{
+        grid-column:2;
+        justify-self:stretch !important;
+        width:100%;
+      }
+      .timeline-item.left > div:last-child,
+      .timeline-item.right > div:first-child{
+        display:none;
+      }
+      .timeline-item .timeline-card{
+        text-align:left;
+      }
+      .cta-panel-inner{
+        padding:24px 18px 26px;
+      }
+      .cta-title{
+        max-width:100%;
+        font-size:clamp(1.9rem,9vw,2.6rem);
+      }
+      .cta-desc{max-width:100%}
+      .cta-panel{min-height:auto}
+      .footer{
+        padding:34px 18px 48px;
+      }
+      .footer-inner{
+        grid-template-columns:1fr;
+        gap:30px;
+      }
+      .footer-subscribe{
+        width:100%;
+        max-width:180px;
+      }
+      .footer-brand img{width:56px;height:56px}
+    }
+
+    @media (max-width:520px){
+      .brand-text{font-size:.92rem}
+      .nav-inner{min-height:76px}
+      .brand img{width:42px;height:42px;border-radius:12px}
+      .menu-toggle{width:42px;height:42px;border-radius:11px}
+      .hero-inner{padding:48px 16px 84px}
+      .hero h1{font-size:clamp(2rem,10vw,3rem)}
+      .values-subtitle br{display:none}
+      .footer-brand-text{font-size:.95rem}
+      .footer-brand{gap:10px}
+      .footer-brand img{width:52px;height:52px}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="#" class="brand" aria-label="StructuraX Limited home">
+          <img src="image/logo.png" alt="StructuraX logo" />
+          <div class="brand-text">STRUCTURAX<br>LIMITED</div>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+           <a href="index.html">Home</a>
+        <a class="active" href="about.html">About Us</a>
+        <a href="service.html">Services</a>
+        <a href="project.html">Projects</a>
+        <a href="complience.html">QHSE</a>
+        <a href="careers.html">Careers</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="contact.html" class="nav-cta">Schedule Consultation</a>
+          <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+
+    <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="drawer-top">
+        <a href="#" class="drawer-brand" aria-label="StructuraX Limited home">
+          <img src="image/logo.png" alt="StructuraX logo" />
+          <span>StructuraX</span>
+        </a>
+        <button class="drawer-close" type="button" aria-label="Close menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <nav class="drawer-links" aria-label="Mobile navigation">
+        <a href="index.html">Home</a>
+        <a class="active" href="about.html">About Us</a>
+        <a href="service.html">Services</a>
+        <a href="project.html">Projects</a>
+        <a href="complience.html">QHSE</a>
+        <a href="careers.html">Careers</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="drawer-cta-wrap">
+        <a href="contact.html" class="drawer-cta">Schedule Consultation</a>
+      </div>
+    </aside>
+
+    <main>
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="hero-content">
+            <div class="hero-pill">About us</div>
+            <h1>Our Mission to <span class="accent">Build Better</span></h1>
+            <p>
+              At StructuraX Ltd, we don't just build structures; we create the framework for a more connected and sustainable world. Founded on the principles of technical excellence and integrity, our firm has grown into a multi-disciplinary powerhouse capable of handling the most complex challenges in the built environment.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section">
+        <div class="about-inner">
+          <div class="about-left">
+            <div class="about-kicker">What Drives Us</div>
+            <h2 class="about-title">Driven by Purpose, Committed to impact.</h2>
+            <div class="about-line"></div>
+            <p class="about-copy">We believe that infrastructure should be more than just functional, it should be resilient, accessible, and environmentally responsible. Whether we are constructing high-speed rail lines, designing state-of-the-art hospitals, or calibrating international runways, our approach is always the same: uncompromising quality and adherence to global standards.</p>
+            <p class="about-copy">Our strength lies in our diversity. We bridge the gap between architectural creativity and civil engineering precision. By investing in Research and Development and utilizing green building technologies, we stay at the forefront of the industry.</p>
+
+            <div class="about-stats">
+              <div class="about-dots" aria-hidden="true">
+                <span class="about-dot"></span>
+                <span class="about-dot"></span>
+                <span class="about-dot"></span>
+                <span class="about-dot"></span>
+              </div>
+              <span>50+ Expert Engineers</span>
+            </div>
+          </div>
+
+          <div class="about-image-card" aria-hidden="true"></div>
+
+          <div class="about-right">
+            <article class="info-card vision">
+              <h3>Our Vision</h3>
+              <p>To be the global benchmark for integrated infrastructure solutions, recognized for transforming landscapes through innovation, sustainability, and engineering excellence. We envision a world where infrastructure serves as the foundation for economic growth and social well-being.</p>
+            </article>
+
+            <article class="info-card mission">
+              <h3>Our Mission</h3>
+              <p>To deliver world-class design, construction, and consultancy services that enhance connectivity and social well-being. We achieve this by leveraging cutting-edge technology, fostering professional growth, and maintaining a steadfast commitment to quality and environmental responsibility.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="values-section">
+        <div class="values-inner">
+          <div class="values-head">
+            <h2 class="values-title">Our <span>Core Values</span></h2>
+            <p class="values-subtitle">These are the pillars that guide every project, from a local school<br>to an international airport.</p>
+          </div>
+
+          <div class="values-grid">
+            <article class="value-card">
+              <img class="value-icon" src="https://img.icons8.com/ios-filled/50/f8c24e/checked--v1.png" alt="Integrity icon" />
+              <h3>Uncompromising Integrity</h3>
+              <p>We uphold the highest ethical standards in all our dealings. Transparency, honesty, and accountability are the bedrock of our relationships</p>
+            </article>
+
+            <article class="value-card">
+              <img class="value-icon" src="https://img.icons8.com/ios-filled/50/f8c24e/idea.png" alt="Innovation icon" />
+              <h3>Innovation &amp; Technical Excellence</h3>
+              <p>We don't settle for the status quo. By investing in R&amp;D and continuous training, we push the boundaries of engineering and design.</p>
+            </article>
+
+            <article class="value-card">
+              <img class="value-icon" src="https://img.icons8.com/ios-filled/50/f8c24e/badge.png" alt="Safety icon" />
+              <h3>Safety &amp; Precision</h3>
+              <p>In civil infrastructure and aviation, there is no room for error. We prioritize safety by adhering to rigorous international protocols.</p>
+            </article>
+
+            <article class="value-card">
+              <img class="value-icon" src="https://img.icons8.com/ios-filled/50/f8c24e/like--v1.png" alt="Sustainability icon" />
+              <h3>Sustainable Stewardship</h3>
+              <p>We are committed to the planet. We actively integrate green technologies and sustainable materials in every project.</p>
+            </article>
+
+            <article class="value-card">
+              <img class="value-icon" src="https://img.icons8.com/ios-filled/50/f8c24e/conference-call.png" alt="Collaboration icon" />
+              <h3>Collaborative Partnership</h3>
+              <p>We believe in the power of "we." By fostering strong alliances, we create synergy that ensures project success.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="journey-section">
+        <div class="journey-inner">
+          <div class="journey-kicker">Our Journey</div>
+          <h2 class="journey-title">A Legacy of Growth &amp; Impact</h2>
+          <p class="journey-subtitle">From a local engineering firm to an infrastructure leader, our journey has been defined by vision, resilience and the trust of our clients.</p>
+
+          <div class="journey-timeline" aria-label="Company timeline">
+            <div class="journey-line" aria-hidden="true"></div>
+
+            <div class="timeline-item left">
+              <div class="timeline-card">
+                <h3 class="timeline-year">1999</h3>
+                <p class="timeline-text">StructuraX founded in Lagos, Nigeria.</p>
+              </div>
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div></div>
+            </div>
+
+            <div class="timeline-item right">
+              <div></div>
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="timeline-card">
+                <h3 class="timeline-year">2005</h3>
+                <p class="timeline-text">Expanded into Aviation Infrastructure.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item left">
+              <div class="timeline-card">
+                <h3 class="timeline-year">2010</h3>
+                <p class="timeline-text">Achieved ISO 9001 certification.</p>
+              </div>
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div></div>
+            </div>
+
+            <div class="timeline-item right">
+              <div></div>
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="timeline-card">
+                <h3 class="timeline-year">2015</h3>
+                <p class="timeline-text">Launched R&amp;D division.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item left">
+              <div class="timeline-card">
+                <h3 class="timeline-year">2018</h3>
+                <p class="timeline-text">Completed 100th major project.</p>
+              </div>
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div></div>
+            </div>
+
+            <div class="timeline-item right">
+              <div></div>
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="timeline-card">
+                <h3 class="timeline-year">2022</h3>
+                <p class="timeline-text">Expanded operations into 15 States.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item left">
+              <div class="timeline-card">
+                <h3 class="timeline-year">2024</h3>
+                <p class="timeline-text">Recognized as industry leader.</p>
+              </div>
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div></div>
+            </div>
+
+            <div class="timeline-item right">
+              <div></div>
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="timeline-card">
+                <h3 class="timeline-year">Today</h3>
+                <p class="timeline-text">Continuing to engineer solutions that shape the future.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="journey-cta-wrap">
+            <a class="journey-cta" href="project.html">View Our Projects <span>→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-strip">
+        <div class="cta-panel">
+          <div class="cta-panel-inner">
+            <div>
+              <h2 class="cta-title">Let’s Build the Future Together</h2>
+              <p class="cta-desc">We’re always looking for talented individuals who share our passion for excellence and innovation.</p>
+              <a class="cta-button" href="careers.html">View Career Opportunities</a>
+            </div>
+            <div></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-inner">
+          <div class="footer-block">
+            <div class="footer-brand">
+              <img src="image/aca9983ea6f889c8ec21ec25e277703764ffee20.png" alt="StructuraX logo" />
+              <div class="footer-brand-text">STRUCTURAX<br>LIMITED</div>
+            </div>
+            <p class="footer-about">Building Resilience. Designing Excellence. Connecting the Future.</p>
+            <p class="footer-contact">50/52 Toyin Street Opposite Domino's Pizza Ikeja Lagos Nigeria</p>
+            <p class="footer-contact">+2348032596759 / 8024242822</p>
+            <p class="footer-contact">info@structurax.com</p>
+            <p class="footer-contact">Mon-Fri: 8:00 AM - 6:00 PM<br>Sat: 10:00 AM - 3:00 PM</p>
+          </div>
+
+          <div class="footer-block">
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+               <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="service.html">Services</a>
+                <a href="project.html">Projects</a>
+                <a href="contact.html">Contacts</a>
+            </ul>
+          </div>
+
+          <div class="footer-block">
+            <h4>Our Services</h4>
+            <ul class="footer-links">
+             <a href="service.html">Civil Infrastructure</a>
+                <a href="service.html">Aviation Services</a>
+                <a href="service.html">Architectural Design</a>
+                <a href="service.html">Project Management</a>
+                <a href="service.html">Sustainable Construction</a>
+                <a href="service.html">Maintenance Management</a>
+            </ul>
+          </div>
+
+          <div class="footer-block">
+            <h4>Stay Updated</h4>
+            <p class="footer-subtext">Subscribe to our news letter for the latest updates and insights.</p>
+            <input class="footer-input" type="email" placeholder="Enter your email" />
+            <button class="footer-subscribe">Subscribe</button>
+            <span class="follow-label">Follow us on</span>
+            <div class="social-row" aria-hidden="true">
+              <span class="social-box"></span>
+              <span class="social-box"></span>
+              <span class="social-box"></span>
+              <span class="social-box"></span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+<style>
+  @media (max-width: 768px) {
+  .nav-inner {
+    padding: 12px 16px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-cta {
+    padding: 11px 16px;
+    font-size: 0.92rem;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 84px;
+  }
+
+  .hero-inner {
+    min-height: calc(100vh - 84px);
+    padding: 26px 18px 36px;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero h1 {
+    max-width: 100%;
+    font-size: clamp(2rem, 11vw, 3.55rem);
+  }
+
+  .hero p {
+    max-width: 100%;
+  }
+
+  .bottom-strip {
+    height: 22px;
+  }
+
+  /* 2x2 card layout on phone */
+  .stats-card,
+  .values-grid,
+  .mini-grid,
+  .metrics-inner,
+  .adv-grid,
+  .services-grid,
+  .industries-grid,
+  .commit-grid,
+  .deliver-grid,
+  .testimonial-grid,
+  .trusted-grid,
+  .framework-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+
+  .stats-wrap {
+    padding: 0 18px 28px;
+    margin-top: -28px;
+  }
+
+  .stats-card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .stat {
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .stat-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+    flex: 0 0 auto;
+  }
+
+  .stat strong {
+    font-size: 1rem;
+  }
+
+  .stat span {
+    font-size: 0.76rem;
+  }
+
+  .advantage,
+  .services,
+  .commitments,
+  .improvement,
+  .policy-section,
+  .framework-section,
+  .metrics {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .advantage {
+    padding-top: 44px;
+    padding-bottom: 66px;
+  }
+
+  .adv-grid {
+    margin-top: 40px;
+    column-gap: 18px;
+    row-gap: 24px;
+  }
+
+  .adv-item {
+    gap: 10px;
+  }
+
+  .adv-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 0.98rem;
+  }
+
+  .adv-text h3 {
+    font-size: 1.05rem;
+  }
+
+  .adv-text p {
+    font-size: 0.9rem;
+  }
+
+  .services {
+    padding-top: 18px;
+    padding-bottom: 72px;
+  }
+
+  .services-grid,
+  .industries-grid {
+    gap: 18px 14px;
+  }
+
+  .service-card,
+  .industry-card {
+    border-radius: 10px;
+  }
+
+  .service-card h3,
+  .industry-card h3 {
+    margin: 14px 14px 10px;
+    font-size: 0.95rem;
+  }
+
+  .service-card p,
+  .industry-card p {
+    margin: 12px 14px 12px;
+    min-height: 0;
+    font-size: 0.84rem;
+  }
+
+  .service-card a,
+  .industry-card a {
+    margin: 0 14px 14px;
+    font-size: 0.84rem;
+  }
+
+  .commitments {
+    padding-top: 20px;
+    padding-bottom: 64px;
+  }
+
+  .commit-grid {
+    margin-top: 24px;
+  }
+
+  .commit-card {
+    min-height: auto;
+  }
+
+  .commit-top {
+    min-height: auto;
+    padding: 16px 16px 10px;
+  }
+
+  .commit-image {
+    height: 220px;
+  }
+
+  .framework-section {
+    padding-top: 40px;
+    padding-bottom: 50px;
+  }
+
+  .framework-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .framework-title {
+    max-width: 100%;
+  }
+
+  .framework-grid {
+    gap: 14px;
+  }
+
+  .framework-card {
+    min-height: 52px;
+    padding: 12px 14px;
+  }
+
+  .improvement {
+    padding-top: 26px;
+    padding-bottom: 34px;
+  }
+
+  .mini-grid {
+    gap: 12px;
+  }
+
+  .mini-card {
+    min-height: 0;
+    padding: 14px 10px 12px;
+  }
+
+  .responsibility-grid {
+    margin-top: 46px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 14px;
+  }
+
+  .resp-card {
+    min-height: 0;
+    padding: 18px 16px 16px;
+  }
+
+  .resp-card h3 {
+    font-size: 1rem;
+  }
+
+  .resp-card p,
+  .resp-card ul {
+    font-size: 0.82rem;
+  }
+
+  .deliver-stats-band {
+    padding: 34px 18px 26px;
+  }
+
+  .deliver-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 14px;
+  }
+
+  .deliver-stat-badge {
+    width: 88px;
+    height: 88px;
+    font-size: 1.35rem;
+  }
+
+  .deliver-main {
+    padding: 74px 18px 72px;
+  }
+
+  .deliver-grid {
+    gap: 18px 14px;
+    margin-top: 42px;
+  }
+
+  .deliver-head {
+    margin-bottom: 8px;
+  }
+
+  .deliver-item h3 {
+    font-size: 0.98rem;
+  }
+
+  .deliver-item p {
+    max-width: 100%;
+    font-size: 0.84rem;
+  }
+
+  .testimonial-grid {
+    gap: 18px 14px;
+  }
+
+  .testimonial-card {
+    padding: 34px 20px 22px;
+    min-height: 0;
+  }
+
+  .quote-badge {
+    left: 18px;
+  }
+
+  .testimonials-dots {
+    margin: 28px auto 52px;
+  }
+
+  .trusted-grid {
+    gap: 18px;
+  }
+
+  .trusted-item {
+    white-space: normal;
+    line-height: 1.2;
+    font-size: 0.95rem;
+  }
+
+  .cta-panel,
+  .cta-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-copy {
+    padding: 24px 18px 26px;
+  }
+
+  .cta-title {
+    max-width: 100%;
+    font-size: clamp(1.9rem, 9vw, 2.6rem);
+  }
+
+  .cta-desc {
+    max-width: 100%;
+  }
+
+  .cta-image {
+    min-height: 280px;
+  }
+
+  .qhse-cta {
+    padding: 40px 18px 48px;
+  }
+
+  .qhse-cta p {
+    max-width: 100%;
+  }
+
+  .footer {
+    padding: 34px 18px 48px;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .footer-subscribe {
+    width: 100%;
+    max-width: 180px;
+  }
+
+  .site-footer {
+    padding: 40px 18px 48px;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .footer-subscribe {
+    width: 100%;
+    max-width: 180px;
+  }
+
+  .projects-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .projects-btn {
+    min-height: 52px;
+    padding: 0 18px;
+    border-radius: 14px;
+    font-size: 0.92rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .project-card-lg {
+    min-height: 330px;
+  }
+
+  .project-card-sm {
+    min-height: 170px;
+  }
+
+  .project-content {
+    padding: 14px 14px 12px;
+  }
+
+  .project-title {
+    font-size: 1.08rem;
+  }
+
+  .services-grid > :last-child,
+  .industries-grid > :last-child,
+  .deliver-grid > :last-child,
+  .values-grid > :last-child,
+  .mini-grid > :last-child,
+  .metrics-inner > :last-child,
+  .adv-grid > :last-child,
+  .commit-grid > :last-child,
+  .testimonial-grid > :last-child,
+  .trusted-grid > :last-child,
+  .framework-grid > :last-child {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand-text {
+    font-size: 0.92rem;
+  }
+
+  .hero-inner {
+    padding: 48px 16px 104px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 10vw, 3rem);
+  }
+
+  .stats-card,
+  .services-grid,
+  .industries-grid,
+  .deliver-grid,
+  .mini-grid,
+  .values-grid,
+  .metrics-inner,
+  .adv-grid,
+  .commit-grid,
+  .testimonial-grid,
+  .trusted-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 10px;
+  }
+
+  .stat {
+    gap: 10px;
+  }
+
+  .stat-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .stat strong {
+    font-size: 1rem;
+  }
+
+  .stat span {
+    font-size: 0.76rem;
+  }
+
+  .services-grid .service-card h3,
+  .industries-grid .industry-card h3 {
+    font-size: 0.88rem;
+    margin: 12px 12px 8px;
+  }
+
+  .services-grid .service-card p,
+  .industries-grid .industry-card p {
+    font-size: 0.8rem;
+    margin: 10px 12px 10px;
+  }
+
+  .services-grid .service-card a,
+  .industries-grid .industry-card a {
+    font-size: 0.8rem;
+    margin: 0 12px 12px;
+  }
+
+  .project-card-lg,
+  .project-card-sm {
+    min-height: 220px;
+  }
+
+  .deliver-item h3 {
+    font-size: 0.88rem;
+  }
+
+  .deliver-item p {
+    font-size: 0.74rem;
+  }
+
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trusted-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-actions {
+    flex-direction: column;
+  }
+
+  .cta-btn {
+    width: 100%;
+  }
+
+  .footer-brand-text {
+    font-size: 0.95rem;
+  }
+
+  .mini-card {
+    min-height: auto;
+  }
+
+  .framework-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-title {
+    font-size: 1.8rem;
+  }
+}
+</style>
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const drawer = document.getElementById('mobileDrawer');
+    const overlay = document.getElementById('navOverlay');
+    const closeBtn = document.querySelector('.drawer-close');
+    const drawerLinks = document.querySelectorAll('.drawer-links a, .drawer-cta');
+    const body = document.body;
+
+    function openMenu() {
+      drawer.classList.add('open');
+      overlay.classList.add('show');
+      drawer.setAttribute('aria-hidden', 'false');
+      overlay.setAttribute('aria-hidden', 'false');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      body.classList.add('menu-open');
+    }
+
+    function closeMenu() {
+      drawer.classList.remove('open');
+      overlay.classList.remove('show');
+      drawer.setAttribute('aria-hidden', 'true');
+      overlay.setAttribute('aria-hidden', 'true');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      body.classList.remove('menu-open');
+    }
+
+    menuToggle.addEventListener('click', () => {
+      drawer.classList.contains('open') ? closeMenu() : openMenu();
+    });
+
+    closeBtn.addEventListener('click', closeMenu);
+    overlay.addEventListener('click', closeMenu);
+
+    drawerLinks.forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1024) closeMenu();
+    });
+  </script>
+</body>
+</html>

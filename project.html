@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StructuraX Limited | Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --navy: #061b37;
+      --gold: #f8c24e;
+      --green: #13d313;
+      --white: #ffffff;
+      --text: #101010;
+      --muted: rgba(255,255,255,0.95);
+      --soft: #f4f4f4;
+      --border: #ececec;
+      --shadow: 0 18px 40px rgba(0,0,0,0.12);
+      --drawer-bg: rgba(6, 27, 55, 0.98);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #fff;
+      color: var(--text);
+    }
+
+    a { text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    body.menu-open { overflow: hidden; }
+    .page { min-height: 100vh; overflow-x: hidden; }
+
+    .navbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      background: rgba(6, 27, 55, 0.98);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 14px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      font-weight: 800;
+      line-height: 1;
+      flex: 0 0 auto;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 12px;
+
+      flex: 0 0 auto;
+    }
+
+    .brand-text {
+      text-transform: uppercase;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      line-height: 1.02;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.92);
+      font-size: 0.95rem;
+      font-weight: 700;
+      position: relative;
+      padding-bottom: 6px;
+      transition: color .2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--gold); }
+
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 999px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 0 0 auto;
+    }
+
+    .nav-cta {
+      background: var(--gold);
+      color: #111827;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(248,194,78,0.18);
+      transition: transform .2s ease, box-shadow .2s ease;
+      flex: 0 0 auto;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(248,194,78,0.24);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .menu-toggle i { font-size: 1.05rem; }
+
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .25s ease, visibility .25s ease;
+      z-index: 110;
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(360px, 88vw);
+      height: 100vh;
+      background: var(--drawer-bg);
+      color: #fff;
+      transform: translateX(100%);
+      transition: transform .3s ease;
+      z-index: 120;
+      box-shadow: -16px 0 40px rgba(0,0,0,0.25);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 18px 22px;
+    }
+
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .drawer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .drawer-brand img {
+      width: 46px;
+      height: 46px;
+      object-fit: cover;
+      border-radius: 12px;
+
+    }
+
+    .drawer-close {
+      width: 42px;
+      height: 42px;
+      border: 0;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.09);
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .drawer-close i { font-size: 1.1rem; }
+
+    .drawer-nav {
+      display: grid;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .drawer-nav a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: 12px;
+      color: rgba(255,255,255,0.92);
+      background: rgba(255,255,255,0.04);
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .drawer-nav a.active {
+      background: rgba(248,194,78,0.14);
+      color: var(--gold);
+      box-shadow: inset 0 0 0 1px rgba(248,194,78,0.18);
+    }
+.drawer-cta{
+  margin-top:auto;
+  margin-left:18px;
+  margin-right:18px;
+  margin-bottom:16px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+  border-radius:12px;
+
+  background:#f8c24e;
+  color:#111827;
+  border:none;
+
+  font-size:0.98rem;
+  font-weight:700;
+  text-align:center;
+  box-shadow:0 12px 24px rgba(248,194,78,0.18);
+}
+
+.drawer-cta{
+  background:#f8c24e !important;
+  color:#111827 !important;
+}
+    .drawer-note {
+      margin-top: auto;
+      padding-top: 18px;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.82rem;
+      line-height: 1.35;
+      font-weight: 500;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      padding-top: 90px;
+      overflow: hidden;
+      background: var(--navy);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80');
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.02);
+      z-index: 0;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6,27,55,0.96) 0%, rgba(6,27,55,0.94) 34%, rgba(6,27,55,0.84) 58%, rgba(6,27,55,0.30) 100%),
+        linear-gradient(180deg, rgba(6,27,55,0.16) 0%, rgba(6,27,55,0.22) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, transparent 0 41%, rgba(16,61,120,0.35) 41% 52%, transparent 52% 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 3;
+      max-width: 1400px;
+      margin: 0 auto;
+      min-height: calc(100vh - 90px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 34px 26px 40px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .hero-content {
+      width: min(830px, 100%);
+      margin-top: -6px;
+    }
+
+    .kicker {
+      color: #13d313;
+      font-size: 0.84rem;
+      line-height: 1;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 4.6vw, 4.1rem);
+      line-height: 1.03;
+      letter-spacing: -0.05em;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .hero h1 .green { color: var(--green); }
+
+    .hero p {
+      margin: 22px auto 0;
+      max-width: 660px;
+      font-size: 1rem;
+      line-height: 1.15;
+      font-weight: 600;
+      color: rgba(255,255,255,0.95);
+    }
+
+    .bottom-strip {
+      height: 26px;
+      background: #ffffff;
+      position: relative;
+      z-index: 4;
+    }
+
+    .projects-section {
+      background: #fff;
+      padding: 34px 30px 60px;
+    }
+
+    .projects-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 30px;
+      margin-bottom: 52px;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 28px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: #f4f4f4;
+      color: #1a1a1a;
+      font-size: 0.88rem;
+      font-weight: 800;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.02);
+    }
+
+    .filter-pill.active {
+      background: #082346;
+      color: #fff;
+    }
+
+    .featured-card {
+      border-radius: 20px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .featured-media {
+      position: relative;
+      height: 410px;
+      overflow: hidden;
+    }
+
+    .featured-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .featured-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.04) 46%, rgba(0,0,0,0.55) 100%);
+      z-index: 1;
+    }
+
+    .featured-content {
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      bottom: 22px;
+      z-index: 2;
+      color: #fff;
+    }
+
+    .location {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+
+    .featured-title {
+      margin: 0;
+      font-size: clamp(1.85rem, 3vw, 3rem);
+      line-height: 1.03;
+      letter-spacing: -0.04em;
+      font-weight: 900;
+      max-width: 10ch;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+
+    .featured-body {
+      padding: 18px 28px 20px;
+      background: #fff;
+    }
+
+    .featured-body p {
+      margin: 0 0 14px;
+      font-size: 0.95rem;
+      line-height: 1.18;
+      font-weight: 600;
+      color: #141414;
+    }
+
+    .tag-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 20px;
+      padding: 0 9px;
+      border-radius: 999px;
+      background: #fff6d9;
+      color: #d18a00;
+      font-size: 0.68rem;
+      line-height: 1;
+      font-weight: 800;
+      border: 1px solid rgba(248,194,78,0.6);
+    }
+
+    .case-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #111;
+    }
+
+    .case-link i { font-size: 1rem; }
+
+    .case-studies {
+      background: #fff;
+      padding: 34px 28px 46px;
+    }
+
+    .case-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .case-card {
+      overflow: hidden;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.10);
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .case-media {
+      position: relative;
+      height: 206px;
+      overflow: hidden;
+      background: #d8dde4;
+    }
+
+    .case-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .case-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.05) 36%, rgba(0,0,0,0.64) 100%);
+      z-index: 1;
+    }
+
+    .case-pill {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      min-height: 20px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #111;
+      font-size: 0.68rem;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.10);
+    }
+
+    .case-meta {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 2;
+      color: #fff;
+    }
+
+    .case-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      opacity: 0.95;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+
+    .case-location i,
+    .case-link i,
+    .metric i { font-size: 0.85rem; }
+
+    .case-title {
+      margin: 0;
+      font-size: clamp(1.02rem, 1.45vw, 1.42rem);
+      line-height: 1.02;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+
+    .case-body {
+      padding: 12px 14px 14px;
+    }
+
+    .case-body p {
+      margin: 0 0 12px;
+      font-size: 0.75rem;
+      line-height: 1.18;
+      color: #222;
+      font-weight: 500;
+      min-height: 42px;
+    }
+
+    .metric-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin-bottom: 14px;
+    }
+
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 20px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(248,194,78,0.65);
+      background: #fff6df;
+      color: #d98c00;
+      font-size: 0.62rem;
+      line-height: 1;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .approach-section {
+      background: #fff;
+      padding: 88px 28px 54px;
+    }
+
+    .approach-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(280px, 0.95fr) minmax(0, 1.65fr);
+      gap: 30px;
+      align-items: end;
+    }
+
+    .approach-left { padding-bottom: 18px; }
+
+    .approach-kicker {
+      margin: 0 0 14px;
+      color: #0a7a10;
+      font-size: 0.86rem;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .approach-title {
+      margin: 0;
+      color: #111;
+      font-size: clamp(2rem, 3.25vw, 3.1rem);
+      line-height: 1.03;
+      letter-spacing: -0.05em;
+      font-weight: 900;
+      max-width: 11ch;
+    }
+
+    .approach-copy {
+      margin: 16px 0 0;
+      max-width: 28ch;
+      color: #111;
+      font-size: 0.92rem;
+      line-height: 1.16;
+      font-weight: 600;
+    }
+
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      align-items: start;
+    }
+
+    .approach-item { min-width: 0; }
+
+    .approach-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #ececec;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      color: #061b37;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.02);
+    }
+
+    .approach-icon i { font-size: 1.7rem; }
+
+    .approach-number {
+      margin: 0 0 4px;
+      color: #111;
+      font-size: 0.96rem;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .approach-item h3 {
+      margin: 0 0 8px;
+      color: #111;
+      font-size: 0.95rem;
+      line-height: 1.08;
+      font-weight: 900;
+    }
+
+    .approach-item p {
+      margin: 0;
+      color: #555;
+      font-size: 0.77rem;
+      line-height: 1.14;
+      font-weight: 500;
+      max-width: 18ch;
+    }
+
+    .cta-strip { background: #fff; padding: 0; }
+
+    .cta-panel {
+      min-height: 190px;
+      background:
+        linear-gradient(90deg, rgba(6,27,55,0.97) 0%, rgba(6,27,55,0.93) 38%, rgba(6,27,55,0.62) 70%, rgba(6,27,55,0.20) 100%),
+        url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .cta-panel-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 28px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .cta-copy { max-width: 560px; }
+
+    .cta-title {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(1.65rem, 3vw, 2.7rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      font-weight: 900;
+    }
+
+    .cta-title span { color: #13d313; }
+
+    .cta-desc {
+      margin: 14px 0 0;
+      max-width: 32ch;
+      color: rgba(255,255,255,0.92);
+      font-size: 0.95rem;
+      line-height: 1.18;
+      font-weight: 600;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 8px;
+      background: #179a17;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      box-shadow: 0 10px 22px rgba(23,154,23,0.24);
+      flex: 0 0 auto;
+    }
+
+    .footer {
+      background: #061b37;
+      color: #fff;
+      padding: 34px 28px 60px;
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.9fr 0.95fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .footer-brand img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .footer-brand-text {
+      text-transform: uppercase;
+      font-size: 1rem;
+      font-weight: 900;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    .footer-tagline,
+    .footer-info,
+    .footer-subtext,
+    .footer-links a { color: rgba(255,255,255,0.96); }
+
+    .footer-tagline {
+      margin: 0 0 14px;
+      max-width: 20ch;
+      font-size: 0.9rem;
+      line-height: 1.1;
+      font-weight: 600;
+    }
+
+    .footer-info {
+      margin: 0 0 10px;
+      font-size: 0.88rem;
+      line-height: 1.14;
+      font-weight: 500;
+      max-width: 26ch;
+    }
+
+    .footer-col h4 {
+      margin: 0 0 16px;
+      font-size: 1.18rem;
+      line-height: 1.05;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      font-size: 0.9rem;
+      line-height: 1.08;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .footer-subtext {
+      margin: 0 0 16px;
+      font-size: 0.9rem;
+      line-height: 1.15;
+      font-weight: 600;
+      max-width: 22ch;
+    }
+
+    .footer-input {
+      width: 100%;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.48);
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      padding: 0 12px;
+      outline: none;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+
+    .footer-input::placeholder { color: rgba(255,255,255,0.9); }
+
+    .footer-subscribe {
+      width: 100%;
+      height: 32px;
+      border: none;
+      border-radius: 6px;
+      background: #f8c24e;
+      color: #111;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    .follow-label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .social-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: #e0dfdd;
+      display: inline-block;
+    }
+
+    @media (max-width: 1100px) {
+      .nav-inner { padding: 14px 20px; }
+      .nav-links { gap: 18px; }
+      .nav-cta { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .case-media { height: 200px; }
+      .approach-section { padding: 72px 16px 42px; }
+      .approach-inner { grid-template-columns: 1fr; gap: 22px; }
+      .approach-left { padding-bottom: 0; }
+      .approach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cta-panel-inner { flex-direction: column; align-items: flex-start; }
+      .cta-button { align-self: flex-start; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 28px; }
+    }
+
+    @media (max-width: 800px) {
+      .nav-inner { padding: 12px 16px; }
+      .nav-links, .nav-cta { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .hero { padding-top: 84px; min-height: 84vh; }
+      .hero-inner {
+        min-height: calc(84vh - 84px);
+        padding: 26px 18px 36px;
+      }
+      .hero h1 { font-size: clamp(2rem, 9vw, 3.2rem); }
+      .hero p { font-size: 0.96rem; max-width: 36ch; }
+      .projects-section { padding: 26px 16px 52px; }
+      .filters { gap: 12px; margin-bottom: 32px; }
+      .featured-media { height: 300px; }
+      .featured-content { left: 18px; right: 18px; bottom: 18px; }
+      .featured-body { padding: 16px 18px 18px; }
+      .case-grid { grid-template-columns: 1fr; }
+      .case-studies { padding: 28px 16px 40px; }
+      .approach-grid { grid-template-columns: 1fr; }
+      .footer { padding: 34px 18px 48px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 26px; }
+      .footer-subscribe { max-width: 220px; }
+    }
+
+    @media (max-width: 520px) {
+      .brand-text { font-size: 0.92rem; }
+      .hero p { max-width: 100%; }
+      .filters { margin-bottom: 24px; }
+      .filter-pill { font-size: 0.8rem; }
+      .case-title { max-width: 100%; }
+      .approach-title { font-size: clamp(1.9rem, 8vw, 2.55rem); }
+      .approach-copy { max-width: 100%; }
+      .cta-title { font-size: clamp(1.5rem, 9vw, 2.2rem); }
+      .cta-button { width: 100%; justify-content: center; }
+      .featured-title { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a class="brand" href="#" aria-label="StructuraX Limited home">
+          <img src="image/logo.png" alt="StructuraX logo" />
+          <div class="brand-text">STRUCTURAX<br>LIMITED</div>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="service.html">Services</a>
+          <a class="active" href="project.html">Projects</a>
+          <a href="complience.html">QHSE</a>
+          <a href="careers.html">Careers</a>
+          <a href="careers.html">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="nav-cta" href="contact.html">Schedule Consultation</a>
+          <button class="menu-toggle" id="menuOpenBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <aside class="drawer" id="mobileDrawer" aria-label="Mobile menu">
+      <div class="drawer-head">
+        <a class="drawer-brand" href="#" aria-label="StructuraX Limited home">
+          <img src="image/logo.png" alt="StructuraX logo" />
+          <div class="brand-text">STRUCTURAX<br>LIMITED</div>
+        </a>
+        <button class="drawer-close" id="menuCloseBtn" aria-label="Close menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <nav class="drawer-nav" aria-label="Mobile navigation">
+        <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="service.html">Services</a>
+          <a class="active" href="project.html">Projects</a>
+          <a href="complience.html">QHSE</a>
+          <a href="careers.html">Careers</a>
+          <a href="careers.html">Contact</a>
+      </nav>
+
+      <a class="drawer-cta" href="contact.html">Schedule Consultation</a>
+
+   
+    </aside>
+
+    <main>
+      <section class="hero">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="hero-content">
+            <div class="kicker">Our Projects</div>
+            <h1>Engineering Impact.<br><span class="green">Building Legacies.</span></h1>
+            <p>
+              Explore our portfolio of transformative infrastructure projects that have shaped communities
+              and set new industry standards across Nigeria and beyond.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="bottom-strip"></div>
+
+      <section class="projects-section">
+        <div class="projects-inner">
+          <div class="filters">
+            <span class="filter-pill active">All Projects</span>
+            <span class="filter-pill">Aviation</span>
+            <span class="filter-pill">Commercial</span>
+            <span class="filter-pill">Government</span>
+            <span class="filter-pill">Civil Infrastructure</span>
+          </div>
+
+          <div class="featured-card">
+            <div class="featured-media">
+              <img src="https://images.unsplash.com/photo-1431576901776-e539bd916ba2?auto=format&fit=crop&w=1600&q=80" alt="Featured airport project" />
+              <div class="featured-overlay"></div>
+              <div class="featured-content">
+                <div class="location"><i class="fa-solid fa-location-dot"></i> Abuja, Nigeria</div>
+                <h2 class="featured-title">International Airport Terminal Expansion</h2>
+              </div>
+            </div>
+            <div class="featured-body">
+              <p>Expansion and modernization of the international airport terminal to accommodate growing passenger traffic.</p>
+              <div class="tag-row">
+                <span class="tag"><i class="fa-solid fa-circle-check"></i> Added passenger capacity</span>
+                <span class="tag"><i class="fa-solid fa-circle-check"></i> Achieved ICAO compliance</span>
+              </div>
+              <a class="case-link" href="#">View Case Study <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-studies">
+        <div class="case-inner">
+          <div class="case-grid">
+            <article class="case-card">
+              <div class="case-media">
+                <img src="image/57b96d799b0029ef8278c1de6c1b4a8dde1139bc.png" alt="International Airport Terminal Expansion" />
+                <div class="case-overlay"></div>
+                <span class="case-pill">Aviation Infrastructure</span>
+                <div class="case-meta">
+                  <div class="case-location"><i class="fa-solid fa-location-dot"></i> Abuja, Nigeria</div>
+                  <h3 class="case-title">International Airport Terminal Expansion</h3>
+                </div>
+              </div>
+              <div class="case-body">
+                <p>Expansion and modernization of the international airport terminal to accommodate growing passenger traffic.</p>
+                <div class="metric-row">
+                  <span class="metric"><i class="fa-solid fa-circle-check"></i> Added passenger capacity</span>
+                  <span class="metric"><i class="fa-solid fa-circle-check"></i> Achieved ICAO compliance</span>
+                </div>
+                <a class="case-link" href="#">View Case Study <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </article>
+
+            <article class="case-card">
+              <div class="case-media">
+                <img src="image/fe229b35e4dc1034327630d5a0c18a614c40de5b.png" alt="Green University Campus Development" />
+                <div class="case-overlay"></div>
+                <span class="case-pill">Education Infrastructure</span>
+                <div class="case-meta">
+                  <div class="case-location"><i class="fa-solid fa-location-dot"></i> Port Harcourt, Nigeria</div>
+                  <h3 class="case-title">Green University Campus Development</h3>
+                </div>
+              </div>
+              <div class="case-body">
+                <p>Construction of a sustainable university campus with modern facilities and green building features.</p>
+                <div class="metric-row">
+                  <span class="metric"><i class="fa-solid fa-circle-check"></i> LEED Gold certification achieved</span>
+                  <span class="metric"><i class="fa-solid fa-circle-check"></i> 60% reduction in energy consumption</span>
+                </div>
+                <a class="case-link" href="#">View Case Study <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </article>
+
+            <article class="case-card">
+              <div class="case-media">
+                <img src="image/c62d3f59b455b3dbd57c81294ec058c2a04c01e8.png" alt="Sustainable Office Complex" />
+                <div class="case-overlay"></div>
+                <span class="case-pill">Commercial Infrastructure</span>
+                <div class="case-meta">
+                  <div class="case-location"><i class="fa-solid fa-location-dot"></i> Lagos, Nigeria</div>
+                  <h3 class="case-title">Sustainable Office Complex</h3>
+                </div>
+              </div>
+              <div class="case-body">
+                <p>A modern office complex designed with sustainability at its core, featuring green technologies and innovative design.</p>
+                <div class="metric-row">
+                  <span class="metric"><i class="fa-solid fa-circle-check"></i> 95% occupancy rate within 6 months</span>
+                  <span class="metric"><i class="fa-solid fa-circle-check"></i> 45% reduction in operating costs</span>
+                </div>
+                <a class="case-link" href="#">View Case Study <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </article>
+
+            <article class="case-card">
+              <div class="case-media">
+                <img src="image/eab57d1bde62590531cb4d04bd34f88443d39ed2.png" alt="Lagos-Ibadan Expressway Expansion" />
+                <div class="case-overlay"></div>
+                <span class="case-pill">Civil Infrastructure</span>
+                <div class="case-meta">
+                  <div class="case-location"><i class="fa-solid fa-location-dot"></i> Lagos-Ogun-Oyo, Nigeria</div>
+                  <h3 class="case-title">Lagos-Ibadan Expressway Expansion</h3>
+                </div>
+              </div>
+              <div class="case-body">
+                <p>Major highway expansion project adding additional lanes and improving road infrastructure for better connectivity.</p>
+                <div class="metric-row">
+                  <span class="metric"><i class="fa-solid fa-circle-check"></i> 70 km highway with modern drainage</span>
+                  <span class="metric"><i class="fa-solid fa-circle-check"></i> Achieved ICAO compliance</span>
+                </div>
+                <a class="case-link" href="#">View Case Study <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </article>
+
+            <article class="case-card">
+              <div class="case-media">
+                <img src="image/c1cdda37a4dcb1d1f5535e45ff9316517d3cc725.png" alt="Federal Ministry Complex" />
+                <div class="case-overlay"></div>
+                <span class="case-pill">Government Infrastructure</span>
+                <div class="case-meta">
+                  <div class="case-location"><i class="fa-solid fa-location-dot"></i> Abuja, Nigeria</div>
+                  <h3 class="case-title">Federal Ministry Complex</h3>
+                </div>
+              </div>
+              <div class="case-body">
+                <p>Construction of a modern government office complex with state-of-the-art facilities and security features.</p>
+                <div class="metric-row">
+                  <span class="metric"><i class="fa-solid fa-circle-check"></i> 14-storey complex with 500+ offices</span>
+                  <span class="metric"><i class="fa-solid fa-circle-check"></i> Advanced security systems installed</span>
+                </div>
+                <a class="case-link" href="#">View Case Study <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </article>
+
+            <article class="case-card">
+              <div class="case-media">
+                <img src="image/b619f555bac0fe1e9d4eba1cd7454ecd1558dfab.png" alt="Smart Residence Estate" />
+                <div class="case-overlay"></div>
+                <span class="case-pill">Commercial Infrastructure</span>
+                <div class="case-meta">
+                  <div class="case-location"><i class="fa-solid fa-location-dot"></i> Lekki, Lagos, Nigeria</div>
+                  <h3 class="case-title">Smart Residence Estate</h3>
+                </div>
+              </div>
+              <div class="case-body">
+                <p>A luxury smart home estate featuring sustainable design, home automation, and premium amenities.</p>
+                <div class="metric-row">
+                  <span class="metric"><i class="fa-solid fa-circle-check"></i> 30 smart homes with automation</span>
+                  <span class="metric"><i class="fa-solid fa-circle-check"></i> 65% energy cost savings for residents</span>
+                </div>
+                <a class="case-link" href="#">View Case Study <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="approach-section">
+        <div class="approach-inner">
+          <div class="approach-left">
+            <div class="approach-kicker">OUR APPROACH</div>
+            <h2 class="approach-title">A Proven Approach. Consistent Results.</h2>
+            <p class="approach-copy">We follow a structured process that ensures every project is delivered on time, to specification and beyond expectations.</p>
+          </div>
+
+          <div class="approach-grid">
+            <article class="approach-item">
+              <div class="approach-icon" aria-hidden="true"><i class="fa-solid fa-headset"></i></div>
+              <div class="approach-number">01</div>
+              <h3>Consultation</h3>
+              <p>Understanding client needs and project objectives.</p>
+            </article>
+
+            <article class="approach-item">
+              <div class="approach-icon" aria-hidden="true"><i class="fa-solid fa-compass-drafting"></i></div>
+              <div class="approach-number">02</div>
+              <h3>Planning &amp; Design</h3>
+              <p>Developing innovative and sustainable solutions.</p>
+            </article>
+
+            <article class="approach-item">
+              <div class="approach-icon" aria-hidden="true"><i class="fa-solid fa-gears"></i></div>
+              <div class="approach-number">03</div>
+              <h3>Engineering</h3>
+              <p>Applying technical expertise with precision and compliance.</p>
+            </article>
+
+            <article class="approach-item">
+              <div class="approach-icon" aria-hidden="true"><i class="fa-solid fa-clipboard-check"></i></div>
+              <div class="approach-number">04</div>
+              <h3>Commissioning</h3>
+              <p>Ensuring performance and long-term reliability.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-strip">
+        <div class="cta-panel">
+          <div class="cta-panel-inner">
+            <div class="cta-copy">
+              <h2 class="cta-title">Let’s Build the Next Landmark<br><span>Together.</span></h2>
+              <p class="cta-desc">Partner with StructuraX for innovative engineering solutions that create lasting impact.</p>
+            </div>
+            <a class="cta-button" href="#">Schedule Consultation <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-inner">
+          <div class="footer-col footer-brand-col">
+            <div class="footer-brand">
+              <img src="image/logo.png" alt="StructuraX logo" />
+              <div class="footer-brand-text">STRUCTURAX<br>LIMITED</div>
+            </div>
+
+            <p class="footer-tagline">Building Resilience. Designing Excellence. Connecting the Future.</p>
+            <p class="footer-info">50/52 Toyin Street Opposite Domino's Pizza Ikeja Lagos Nigeria</p>
+            <p class="footer-info">+2348032596759 / 8024242822</p>
+            <p class="footer-info">info@structurax.com</p>
+            <p class="footer-info">Mon-Fri: 8:00 AM - 6:00 PM<br>Sat: 10:00 AM - 3:00 PM</p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="service.html">Services</a>
+                <a href="project.html">Projects</a>
+                <a href="contact.html">Contacts</a>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Our Services</h4>
+            <ul class="footer-links">
+                 <a href="service.html">Civil Infrastructure</a>
+                <a href="service.html">Aviation Services</a>
+                <a href="service.html">Architectural Design</a>
+                <a href="service.html">Project Management</a>
+                <a href="service.html">Sustainable Construction</a>
+                <a href="service.html">Maintenance Management</a>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Stay Updated</h4>
+            <p class="footer-subtext">Subscribe to our news letter for the latest updates and insights.</p>
+            <input class="footer-input" type="email" placeholder="Enter your email" />
+            <button class="footer-subscribe">Subscribe</button>
+            <span class="follow-label">Follow us on</span>
+            <div class="social-row" aria-hidden="true">
+              <span class="social-box"></span>
+              <span class="social-box"></span>
+              <span class="social-box"></span>
+              <span class="social-box"></span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const menuOpenBtn = document.getElementById('menuOpenBtn');
+    const menuCloseBtn = document.getElementById('menuCloseBtn');
+    const drawer = document.getElementById('mobileDrawer');
+    const overlay = document.getElementById('drawerOverlay');
+
+    function openMenu() {
+      drawer.classList.add('open');
+      overlay.classList.add('open');
+      document.body.classList.add('menu-open');
+      menuOpenBtn?.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeMenu() {
+      drawer.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.classList.remove('menu-open');
+      menuOpenBtn?.setAttribute('aria-expanded', 'false');
+    }
+
+    menuOpenBtn?.addEventListener('click', openMenu);
+    menuCloseBtn?.addEventListener('click', closeMenu);
+    overlay?.addEventListener('click', closeMenu);
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMenu();
+    });
+
+    drawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+  </script>
+  <style>
+    @media (max-width: 768px) {
+  .nav-inner {
+    padding: 12px 16px;
+  }
+
+  .nav-links,
+  .nav-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .brand img {
+    width: 46px;
+    height: 46px;
+  }
+
+  .brand-text {
+    font-size: 0.92rem;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 84px;
+  }
+
+  .hero-inner {
+    min-height: calc(84vh - 84px);
+    padding: 26px 18px 36px;
+    text-align: left;
+    justify-content: flex-start;
+  }
+
+  .hero-content {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .hero h1 {
+    max-width: 100%;
+    font-size: clamp(2rem, 10vw, 3.25rem);
+  }
+
+  .hero p {
+    max-width: 100%;
+    font-size: 0.95rem;
+  }
+
+  .bottom-strip {
+    height: 22px;
+  }
+
+  .projects-section {
+    padding: 26px 16px 52px;
+  }
+
+  .filters {
+    gap: 10px 10px;
+    margin-bottom: 28px;
+  }
+
+  .filter-pill {
+    font-size: 0.78rem;
+    min-height: 26px;
+    padding: 0 12px;
+  }
+
+  .featured-card {
+    border-radius: 16px;
+  }
+
+  .featured-media {
+    height: 300px;
+  }
+
+  .featured-content {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .featured-title {
+    max-width: 100%;
+    font-size: clamp(1.55rem, 8vw, 2.35rem);
+  }
+
+  .featured-body {
+    padding: 16px 16px 18px;
+  }
+
+  .featured-body p {
+    font-size: 0.9rem;
+  }
+
+  .tag-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-size: 0.62rem;
+  }
+
+  .case-studies {
+    padding: 28px 16px 40px;
+  }
+
+  .case-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+  }
+
+  .case-card {
+    border-radius: 14px;
+  }
+
+  .case-media {
+    height: 170px;
+  }
+
+  .case-pill {
+    font-size: 0.6rem;
+    top: 8px;
+    left: 8px;
+  }
+
+  .case-meta {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .case-title {
+    font-size: 0.98rem;
+  }
+
+  .case-body {
+    padding: 12px 12px 14px;
+  }
+
+  .case-body p {
+    font-size: 0.72rem;
+    min-height: 0;
+  }
+
+  .metric-row {
+    gap: 6px 8px;
+    margin-bottom: 12px;
+  }
+
+  .metric {
+    font-size: 0.58rem;
+    padding: 0 8px;
+  }
+
+  .approach-section {
+    padding: 64px 16px 42px;
+  }
+
+  .approach-inner {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .approach-left {
+    padding-bottom: 0;
+  }
+
+  .approach-title {
+    max-width: 100%;
+    font-size: clamp(1.8rem, 8vw, 2.6rem);
+  }
+
+  .approach-copy {
+    max-width: 100%;
+    font-size: 0.9rem;
+  }
+
+  .approach-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+
+  .approach-icon {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 10px;
+  }
+
+  .approach-icon i {
+    font-size: 1.35rem;
+  }
+
+  .approach-item h3 {
+    font-size: 0.88rem;
+  }
+
+  .approach-item p {
+    font-size: 0.72rem;
+    max-width: 100%;
+  }
+
+  .cta-panel {
+    min-height: 0;
+  }
+
+  .cta-panel-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px 16px;
+  }
+
+  .cta-copy {
+    max-width: 100%;
+  }
+
+  .cta-title {
+    font-size: clamp(1.5rem, 8vw, 2.2rem);
+  }
+
+  .cta-desc {
+    max-width: 100%;
+    font-size: 0.9rem;
+  }
+
+  .cta-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+ 
+  .social-row {
+    gap: 8px;
+  }
+
+  .social-box {
+    width: 24px;
+    height: 24px;
+  }
+
+  .drawer {
+    width: min(92vw, 360px);
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-inner {
+    padding: 22px 16px 30px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.9rem, 10vw, 2.9rem);
+  }
+
+  .filters {
+    gap: 8px 8px;
+  }
+
+  .filter-pill {
+    font-size: 0.74rem;
+  }
+
+  .case-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 10px;
+  }
+
+  .case-media {
+    height: 150px;
+  }
+
+  .case-title {
+    font-size: 0.88rem;
+  }
+
+  .case-body p {
+    font-size: 0.68rem;
+  }
+
+  .metric {
+    font-size: 0.54rem;
+  }
+
+  .approach-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 10px;
+  }
+
+
+  .cta-title {
+    font-size: 1.65rem;
+  }
+
+  .cta-button {
+    width: 100%;
+  }
+}
+  </style>
+</body>
+</html>
